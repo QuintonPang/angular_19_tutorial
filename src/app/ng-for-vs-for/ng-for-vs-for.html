@@ -1,0 +1,51 @@
+<select>
+    <!-- <option [value]="emp.empId" *ngFor="let emp of employees">
+        {{emp.empName}} - {{emp.empDept}}  
+    </option> -->
+    @for(emp of employees; track emp;) {
+    <option [value]="emp.empId" >
+        {{emp.empName}} from {{emp.empDept}}
+    </option>
+    }
+</select>
+<table border="1">
+    <tr>
+        <th>Employee Name</th>
+        <th>Employee ID</th>
+        <th>Employee Dept</th>
+    </tr>
+    <tr *ngFor="let emp of employees">
+        <td>{{emp.empName}}</td>
+        <td>{{emp.empId}}</td>
+        <td>{{emp.empDept}}</td>
+
+    </tr>
+</table>
+
+<!-- <ul>
+    <li *ngFor="let company of companies; let i = index">
+        {{i + 1}} - {{company | uppercase}}
+    </li>
+</ul> -->
+<ul>
+    @for(company of companies; track company; let f=$first; let l=$last; let i=$index; let e=$even; let o=$odd;) {
+      @if( f ){
+        <li style="color:green;">
+            {{company}} {{i}}
+            </li>
+      }
+        @else if( l ){
+            <li style="color:red;">
+               {{company}}
+            </li>
+        }@else{
+            <li>
+                {{company}}
+            </li>
+        }
+    }
+
+    @empty{
+        No companies available
+    }
+</ul>

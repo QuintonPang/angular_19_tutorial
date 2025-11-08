@@ -1,0 +1,24 @@
+Uppercase Pipe: {{angularPipes | uppercase}}<br>
+Lowercase Pipe: {{angularPipes | lowercase}}<br>
+Titlecase Pipe: {{angularPipes | titlecase}}<br>
+Slice Pipe: {{angularPipes | slice: 1:2 }}<br>
+Slice Pipe: {{[1,2,3,4] | slice: 1:2 }}<br>
+JSON Pipe: {{jsonData | json}}<br>
+Date Pipe: {{date | date}}<br>
+Decimal Pipe: {{decimal| number : '2.5'}}
+Currency Pipe: {{12| currency : 'MYR'}}
+Percentage Pipe: {{12| percent}}
+<br>
+ASYNC pIPE
+<ul>
+    @for(item of items | async; track item){
+        <li>{{item}}</li>
+    }
+</ul>
+
+
+<!-- <h6>Mobile Number: {{mobileNumber |custom}}</h6>
+<h6>Mobile Number: {{'' |custom}}</h6> -->
+<h6>Custom Built in pipe for date: {{date |custom}}</h6>
+<h6>Pure ( run only when input changes): {{date | purePipe}}</h6>
+<h6>Impure (runs on every change detection cycle): {{date |impurePipePipe}}</h6>

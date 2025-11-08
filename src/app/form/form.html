@@ -1,0 +1,26 @@
+<form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)"> 
+  <div class="form-group" >
+    <label for="exampleInputEmail1">Email address</label>
+    <input type="email" class="form-control" id="exampleInputEmail1" #email="ngModel" aria-describedby="emailHelp" placeholder="Enter email" name="email" required [(ngModel)]="userObject.email">
+    {{email}}
+    @if(email?.errors?.['required']){
+      <small>Field is required!</small>
+    }
+  </div>
+  <div class="form-group">
+    <label for="exampleInputPassword1">Password</label>
+    <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password" name="password" [(ngModel)]="userObject.password">
+  </div>
+  
+  <button type="submit" class="btn btn-primary" [disabled]="!userForm.valid">Submit</button>
+  <button  class="btn btn-primary" (click)="setValues(userForm)">Set Values</button>
+  <button  class="btn btn-primary" (click)="patchValues(userForm)">Patch Values</button>
+  <button  class="btn btn-primary" (click)="resetValues(userForm)">Reset Values</button>
+</form>
+
+{{userForm.value|json}}<br>
+Valid:{{userForm.valid}}<br>
+Invalid: {{userForm.invalid}}<br>
+touched: {{userForm.touched}}<br>
+untouched: {{userForm.untouched}}<br>
+submitted: {{userForm.submitted}}<br>

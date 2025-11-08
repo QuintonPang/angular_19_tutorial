@@ -1,0 +1,11 @@
+@if (data.isLoading()) {
+      <p>Loading users...</p>
+    } @else if (data.error()) {
+      <p style="color: red;">Error: {{ data.error() | json }}</p>
+    } @else {
+      <ul>
+        @for (user of data.value(); track user.user_id) {
+          <li>{{ user.username }}</li>
+        }
+      </ul>
+    }

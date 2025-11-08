@@ -1,0 +1,19 @@
+<table class="user-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let d of data">
+      <td>{{ d.name }}</td>
+      <td><button (click)="updateUser(d.id)">Update</button></td>
+      <td><button (click)="deleteUser(d.id)">Delete</button></td>
+    </tr>
+    <tr *ngIf="data.length === 0">
+      <td colspan="1">No users found.</td>
+    </tr>
+  </tbody>
+</table>
+
+<button (click)="addNewUser()">Add New User</button>

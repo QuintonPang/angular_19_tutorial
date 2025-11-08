@@ -1,0 +1,11 @@
+<div align="center">
+  <p>{{ topic }} <b>{{ name }}</b></p>
+
+  <input type="text" [(ngModel)]="topic" />
+
+  <button (click)="onSave()">Change Topic</button>
+
+  <div>
+    <input type="text" [(ngModel)]="random" />{{random}}
+  </div>
+</div>

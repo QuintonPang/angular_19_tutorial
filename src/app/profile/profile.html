@@ -1,0 +1,23 @@
+
+@if(isEligible){
+<h1>You are eligible</h1>
+}@else{
+    <h1>You are not eligible</h1>
+}
+
+<ul>
+<li> Id: {{dummyData?.id}}</li>
+<li> User Name: {{dummyData?.username}}</li>
+<li> email: {{dummyData?.email}}</li>
+</ul>
+
+
+<ul *ngFor="let data  of apiData">
+    <li>
+        Id: {{data.id}}
+    </li>
+    <li>
+        Name: {{data.name}}
+    </li>
+
+</ul>

@@ -1,0 +1,44 @@
+<div class="row text-center">
+
+    <!-- <div class="col-12 m-3">
+        <div (click)="onClick()">
+        <input type="text" class="" *ngIf="isInputBox"> terms and condition
+        <button *ngIf="isChecked" class="btn-success">test</button>
+        </div>
+    </div>
+    <div class="col-4"> <button class="btn btn-primary" (click)="showField()">show</button></div>
+    <div class="col-4"> <button class="btn btn-primary" (click)="hideField()">hide</button></div>
+    -->
+            <!-- <input type="text" class="" [(ngModel)]="input1"> 
+        <input type="text" class=""   [(ngModel)]="input2"> 
+        <div  *ngIf="input1 === input2">
+            both are equal
+        </div>
+        <div  *ngIf="input1 !== input2">
+            both are not equal
+        </div> -->
+  <div (click)="onClick()">
+        <input type="text" class="" *ngIf="isInputBox"> terms and condition
+        </div>
+
+        @if(isChecked){
+                    <button class="btn-success">test</button>
+
+        }
+
+
+          <input type="text" class=""   [(ngModel)]="input1"> 
+          <input type="text" class=""   [(ngModel)]="input2"> 
+      @if(input1===input2){
+  <div >
+            both are equal
+        </div>
+      }@else{
+  <div  *ngIf="input1 !== input2">
+            both are not equal
+        </div> 
+      } 
+     
+      
+
+</div>

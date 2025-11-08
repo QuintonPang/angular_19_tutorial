@@ -1,0 +1,27 @@
+<button (click)="set(1)">1</button>
+<button (click)="set(2)">2</button>
+<button (click)="set(3)">3</button>
+
+<div [ngSwitch]="grade">
+    <div *ngSwitchCase="1">You are in First Grade</div>
+    <div *ngSwitchCase="2">You are in Second Grade</div>
+    <div *ngSwitchCase="3">You are in Third Grade</div>
+    <div *ngSwitchDefault>Select a grade</div>
+</div>
+
+<div>
+    @switch(grade){
+        @case(1){
+            You are in First Grade
+        }
+        @case(2){
+            You are in Second Grade
+        }
+        @case(3){
+            You are in Third Grade
+        }
+        @default{
+            Select a grade
+        }
+    }
+</div>
